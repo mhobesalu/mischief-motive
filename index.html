@@ -4371,8 +4371,12 @@ function maybeAskReview(){
   if(!NATIVE) return;
   const solved = Object.values(stats).reduce((a, s) => a + (s.solved || 0), 0);
   const asked = store.get('reviewAsks', []);
-  for(const at of [3, 12, 40]){
-    if(solved >= at && !asked.includes(at)){ asked.push(at); store.set('reviewAsks', asked); setTimeout(() => shop.call('requestReview').catch(()=>{}), 1500); break; }
+  // Ask rarely: at 5, 20 and 60 solved stories, and never twice within ~4 months.
+  let last = store.get('reviewLastAsk', 0);
+  if(asked.length && !last){ last = Date.now(); store.set('reviewLastAsk', last); } // asked under the old rule: wait ~4 months
+  if(Date.now() - last < 120 * 864e5) return;
+  for(const at of [5, 20, 60]){
+    if(solved >= at && !asked.includes(at)){ asked.push(at); store.set('reviewAsks', asked); store.set('reviewLastAsk', Date.now()); setTimeout(() => shop.call('requestReview').catch(()=>{}), 1500); break; }
   }
 }
 
