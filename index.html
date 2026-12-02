@@ -4274,6 +4274,457 @@ select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset
     }
   );
 })(typeof window !== 'undefined' ? window : globalThis);
+/* Story batch 7 (2026-12-02, Friday batch for 4 Dec): 14 new stories, list items 85 to 98, taking the app to 128. Appended to LOGIC_THEMES. */
+(function (root) {
+  const I = (l, p, n) => ({ l, p, n });
+  const hrs = d => d === 1 ? 'one hour' : d + ' hours';
+  const clock = v => { const h = Math.floor(v), m = Math.round((v - h) * 60); return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0'); };
+  const timeC = (vals, verb, neg, label) => ({ id: 'time', label: label || 'Time', ord: {
+    vals, fmt: clock, p: t => `${verb} at ${t}`, n: t => `${neg} at ${t}`,
+    less: `${verb} earlier than`, more: `${verb} later than`,
+    stepLess: d => `${verb} exactly ${hrs(d)} before`, stepMore: d => `${verb} exactly ${hrs(d)} after` } });
+  // Counted things: "used 3 pegs", "used fewer pegs than", "used exactly one peg fewer than".
+  const cnt = (id, label, vals, verb, neg, one, many) => ({ id, label, ord: {
+    vals, fmt: v => v === 1 ? `one ${one}` : `${v} ${many}`,
+    p: t => `${verb} ${t}`, n: t => `${neg} ${t}`,
+    less: `${verb} fewer ${many} than`, more: `${verb} more ${many} than`,
+    stepLess: d => `${verb} exactly ${d === 1 ? 'one ' + one : d + ' ' + many} fewer than`,
+    stepMore: d => `${verb} exactly ${d === 1 ? 'one ' + one : d + ' ' + many} more than` } });
+  // Measured things: "stood 4 metres away", "stood closer than", "stood exactly 2 metres closer than".
+  const meas = (id, label, vals, fmt, verb, neg, lessAdj, moreAdj, du) => ({ id, label, ord: {
+    vals, fmt, p: t => `${verb} ${t}`, n: t => `${neg} ${t}`,
+    less: `${verb} ${lessAdj} than`, more: `${verb} ${moreAdj} than`,
+    stepLess: d => `${verb} exactly ${du(d)} ${lessAdj} than`, stepMore: d => `${verb} exactly ${du(d)} ${moreAdj} than` } });
+  const T = root.LOGIC_THEMES;
+  T.push(
+    {
+      id: 'magictrick', title: 'The Magic Club Trick Gone Wrong', noun: 'magician', nounPl: 'magicians', primaryLabel: 'Magician', emoji: '🎩',
+      names: ['The Amazing Dora', 'Mister Mystic', 'Gloria the Great', 'Pip Presto', 'Count Kazoo', 'Madame Zelda', 'Barnaby Bamboozle'],
+      intro: names => `At the Magic Club show, someone sawed a box in half and kept going, right through a real table. ${names} each did a different trick, each wore a different cape, and each lost something on stage.`,
+      ask: q => `The club wants a new table from the magician who ${q}. Who is it?`,
+      cats: [
+        { id: 'trick', label: 'Trick', items: [
+          I('Rabbit', 'pulled a rabbit from a hat', 'did not pull out a rabbit'),
+          I('Vanishing coin', 'made a coin vanish', 'did not make a coin vanish'),
+          I('Floating chair', 'made a chair float', 'did not make a chair float'),
+          I('Mind reading', 'tried to read minds', 'did not read minds'),
+          I('Card trick', 'did a card trick', 'did not do a card trick'),
+          I('Endless scarf', 'pulled out an endless scarf', 'did not pull out the scarf') ] },
+        { id: 'cape', label: 'Cape', items: [
+          I('Velvet', 'wore a velvet cape', 'did not wear the velvet cape'),
+          I('Sparkly', 'wore a sparkly cape', 'did not wear the sparkly cape'),
+          I('Starry', 'wore a cape with stars', 'did not wear the starry cape'),
+          I('Too long', 'wore a cape that was far too long', 'did not wear the too-long cape'),
+          I('Tablecloth', 'wore a tablecloth as a cape', 'did not wear the tablecloth'),
+          I('Reversible', 'wore a reversible cape', 'did not wear the reversible cape') ] },
+        { id: 'lost', label: 'Lost on stage', items: [
+          I('A dove', 'lost a dove', 'did not lose a dove'),
+          I('The wand', 'lost their wand', 'did not lose a wand'),
+          I('A shoe', 'lost a shoe', 'did not lose a shoe'),
+          I('Their nerve', 'lost their nerve', 'did not lose their nerve'),
+          I('The rabbit', "lost the club's rabbit", "did not lose the club's rabbit"),
+          I('The plot', 'completely lost the plot', 'did not lose the plot') ] },
+        timeC([18, 19, 20, 21, 22, 23], 'went on stage', 'did not go on stage', 'On stage')
+      ]
+    },
+    {
+      id: 'duchess', title: 'The Duchess Was Not Amused', noun: 'guest', nounPl: 'guests', primaryLabel: 'Guest', emoji: '👑',
+      names: ['Sir Reginald', 'Lady Arabella', 'Captain Barnes', 'Miss Tibbs', 'Lord Fotheringay', 'Dr Ambrose', 'Mrs Pickering'],
+      intro: names => `The grumpy duchess had not laughed in forty years. ${names} each tried a different way to make her laugh, each brought her a different gift, and each did a different number of curtsies. Only one of them got a giggle.`,
+      ask: q => `The duchess finally laughed at the guest who ${q}. Who is it?`,
+      cats: [
+        { id: 'try', label: 'Tried', items: [
+          I('A pun', 'told a terrible pun', 'did not tell a pun'),
+          I('A silly walk', 'did a silly walk', 'did not do a silly walk'),
+          I('Juggling', 'juggled teacups', 'did not juggle teacups'),
+          I('A limerick', 'read out a limerick', 'did not read a limerick'),
+          I('Funny face', 'pulled a funny face', 'did not pull a funny face'),
+          I('Tripping', 'tripped over the rug on purpose', 'did not trip over the rug') ] },
+        { id: 'gift', label: 'Gift', items: [
+          I('Cucumber', 'brought a single cucumber', 'did not bring the cucumber'),
+          I('Portrait', "brought a portrait of the duchess's cat", 'did not bring the portrait'),
+          I('Jam', 'brought homemade jam', 'did not bring jam'),
+          I('Umbrella', 'brought a tartan umbrella', 'did not bring the umbrella'),
+          I('Rubber duck', 'brought a rubber duck', 'did not bring the rubber duck'),
+          I('Poem', 'brought a poem about hedges', 'did not bring the poem') ] },
+        { id: 'hat', label: 'Hat', items: [
+          I('Top hat', 'wore a top hat', 'did not wear the top hat'),
+          I('Feathered hat', 'wore a feathered hat', 'did not wear the feathered hat'),
+          I('Bowler', 'wore a bowler hat', 'did not wear the bowler hat'),
+          I('Tiara', 'wore a borrowed tiara', 'did not wear the tiara'),
+          I('Fruit hat', 'wore a hat covered in fruit', 'did not wear the fruit hat'),
+          I('Tea cosy', 'wore a tea cosy as a hat', 'did not wear the tea cosy') ] },
+        cnt('curtsies', 'Curtsies', [1, 2, 3, 4, 5, 6], 'did', 'did not do', 'curtsy', 'curtsies')
+      ]
+    },
+    {
+      id: 'tablebooking', title: 'The Restaurant Booking Disaster', noun: 'diner', nounPl: 'diners', primaryLabel: 'Diner', emoji: '🍽️',
+      names: ['Harriet', 'Desmond', 'Priya', 'Lorenzo', 'Agnes', 'Jasper', 'Wilhelmina'],
+      intro: names => `Everyone in town had booked the same table by the window, and they all turned up. ${names} each swear they made the booking. Each was celebrating something different, and each ordered a different dish while they argued.`,
+      ask: q => `The waiter gave the table to the diner who ${q}. Who is it?`,
+      cats: [
+        { id: 'dish', label: 'Ordered', items: [
+          I('Lasagne', 'ordered lasagne', 'did not order lasagne'),
+          I('Soup', 'ordered soup', 'did not order soup'),
+          I('Steak', 'ordered steak', 'did not order steak'),
+          I('Risotto', 'ordered risotto', 'did not order risotto'),
+          I('Fish pie', 'ordered fish pie', 'did not order fish pie'),
+          I('Just bread', 'ordered only the bread basket', 'did not order only bread') ] },
+        { id: 'event', label: 'Celebrating', items: [
+          I('Anniversary', 'was celebrating an anniversary', 'was not celebrating an anniversary'),
+          I('Birthday', 'was celebrating a birthday', 'was not celebrating a birthday'),
+          I('New job', 'was celebrating a new job', 'was not celebrating a new job'),
+          I('First date', 'was on a first date', 'was not on a first date'),
+          I('Engagement', 'was celebrating an engagement', 'was not celebrating an engagement'),
+          I('A Tuesday', 'was celebrating it being Tuesday', 'was not celebrating Tuesday') ] },
+        { id: 'proof', label: 'Proof', items: [
+          I('Email', 'showed an email', 'did not show an email'),
+          I('Napkin note', 'showed a note on a napkin', 'did not show a napkin note'),
+          I('Voicemail', 'played a voicemail', 'did not play a voicemail'),
+          I('Calendar', 'showed a paper calendar', 'did not show a calendar'),
+          I('Photo', 'showed a blurry photo', 'did not show a photo'),
+          I('Nothing', 'just looked very confident', 'did not just look confident') ] },
+        timeC([17, 18, 19, 20, 21, 22], 'arrived', 'did not arrive', 'Arrived')
+      ]
+    },
+    {
+      id: 'medusahair', title: "Medusa's Hairdresser", noun: 'hairdresser', nounPl: 'hairdressers', primaryLabel: 'Hairdresser', emoji: '🐍',
+      names: ['Stavros', 'Daphne', 'Leandros', 'Kassia', 'Nikos', 'Phoebe', 'Theon'],
+      intro: names => `Medusa wanted a trim, but her hair kept hissing. ${names} each refused the booking with a different excuse, each held a different tool, and each stood a different distance from the chair, with their eyes tightly shut.`,
+      ask: q => `Medusa finally booked the hairdresser who ${q}. Who is it?`,
+      cats: [
+        { id: 'excuse', label: 'Excuse', items: [
+          I('Fully booked', 'said they were fully booked', 'did not say fully booked'),
+          I('Snake allergy', 'claimed a snake allergy', 'did not claim an allergy'),
+          I('On holiday', 'said they were on holiday', 'did not say on holiday'),
+          I('Lost scissors', 'said they had lost their scissors', 'did not blame lost scissors'),
+          I('Only cut beards', 'said they only cut beards', 'did not say only beards'),
+          I('Busy with a goat', 'said they were busy shearing a goat', 'did not mention a goat') ] },
+        { id: 'tool', label: 'Tool', items: [
+          I('Scissors', 'held scissors', 'did not hold scissors'),
+          I('Comb', 'held a comb', 'did not hold a comb'),
+          I('Hairdryer', 'held a hairdryer', 'did not hold a hairdryer'),
+          I('Mirror', 'held a mirror', 'did not hold a mirror'),
+          I('Curlers', 'held curlers', 'did not hold curlers'),
+          I('Snake treats', 'held a bag of snake treats', 'did not hold snake treats') ] },
+        { id: 'style', label: 'Suggested', items: [
+          I('A bob', 'suggested a bob', 'did not suggest a bob'),
+          I('A fringe', 'suggested a fringe', 'did not suggest a fringe'),
+          I('Plaits', 'suggested plaits', 'did not suggest plaits'),
+          I('A hat', 'suggested just wearing a hat', 'did not suggest a hat'),
+          I('A perm', 'suggested a perm', 'did not suggest a perm'),
+          I('Ponytail', 'suggested a ponytail', 'did not suggest a ponytail') ] },
+        meas('dist', 'Stood back', [2, 3, 4, 5, 6, 7], v => `${v} metres away`, 'stood', 'did not stand', 'closer', 'further back', d => d === 1 ? 'one metre' : d + ' metres')
+      ]
+    },
+    {
+      id: 'spacemuzak', title: 'The Space Elevator Muzak', noun: 'passenger', nounPl: 'passengers', primaryLabel: 'Passenger', emoji: '🚀',
+      names: ['Commander Vex', 'Juno', 'Engineer Bolt', 'Astra', 'Doctor Nebula', 'Ravi', 'Tess'],
+      intro: names => `The space elevator takes six hours to reach the station, and someone keeps playing the same song all the way up. ${names} each have a different job, each hum a different tune, and each took a different number of rides this week.`,
+      ask: q => `The song is stuck on repeat because of the passenger who ${q}. Who is it?`,
+      cats: [
+        { id: 'job', label: 'Job', items: [
+          I('Pilot', 'is a pilot', 'is not a pilot'),
+          I('Botanist', 'grows space lettuce', 'does not grow space lettuce'),
+          I('Cook', 'is the station cook', 'is not the cook'),
+          I('Window washer', 'washes the station windows', 'does not wash windows'),
+          I('Tourist', 'is a tourist', 'is not a tourist'),
+          I('Engineer', 'fixes the elevator', 'does not fix the elevator') ] },
+        { id: 'song', label: 'Hums', items: [
+          I('Orbit Polka', 'hums the Orbit Polka', 'does not hum the Orbit Polka'),
+          I('Gravity Waltz', 'hums the Gravity Waltz', 'does not hum the Gravity Waltz'),
+          I('Lift Me Gently', 'hums Lift Me Gently', 'does not hum Lift Me Gently'),
+          I('Comet Bossa', 'hums the Comet Bossa', 'does not hum the Comet Bossa'),
+          I('Moon Lullaby', 'hums the Moon Lullaby', 'does not hum the Moon Lullaby'),
+          I('Beep Boop Blues', 'hums the Beep Boop Blues', 'does not hum the Beep Boop Blues') ] },
+        { id: 'snack', label: 'Snack', items: [
+          I('Freeze-dried ice cream', 'eats freeze-dried ice cream', 'does not eat freeze-dried ice cream'),
+          I('Tube soup', 'sucks soup from a tube', 'does not eat tube soup'),
+          I('Floating peas', 'chases floating peas', 'does not chase peas'),
+          I('Space crackers', 'eats crumbly space crackers', 'does not eat space crackers'),
+          I('Moon cheese', 'eats moon cheese', 'does not eat moon cheese'),
+          I('Nothing', 'is too queasy to eat', 'is not too queasy to eat') ] },
+        cnt('rides', 'Rides this week', [1, 2, 3, 4, 5, 6], 'took', 'did not take', 'ride', 'rides')
+      ]
+    },
+    {
+      id: 'tortoise', title: 'The Lost Tortoise of 1974', noun: 'neighbour', nounPl: 'neighbours', primaryLabel: 'Neighbour', emoji: '🐢',
+      names: ['Mrs Higgins', 'Old Tom', 'Bernadette', 'Mr Oduya', 'Gwen', 'Archie', 'Sally-Ann'],
+      intro: names => `Grandad lost his tortoise, Mr Pebbles, in 1974. Fifty years later, Mr Pebbles strolled out of a garden on the same street, looking very pleased with himself. ${names} each have a different garden, each have a different theory, and each have lived on the street for a different number of years.`,
+      ask: q => `Mr Pebbles has been living with the neighbour who ${q}. Who is it?`,
+      cats: [
+        { id: 'garden', label: 'Garden', items: [
+          I('Rose bed', 'has a rose bed', 'does not have a rose bed'),
+          I('Pond', 'has a pond', 'does not have a pond'),
+          I('Veg patch', 'has a vegetable patch', 'does not have a veg patch'),
+          I('Rockery', 'has a rockery', 'does not have a rockery'),
+          I('Long grass', 'never mows the lawn', 'mows the lawn'),
+          I('Gnomes', 'has forty garden gnomes', 'does not have the gnomes') ] },
+        { id: 'theory', label: 'Theory', items: [
+          I('Time travel', 'thinks Mr Pebbles time travelled', 'does not believe in time travel'),
+          I('Very slow walk', 'thinks Mr Pebbles just walked very slowly', 'does not think Mr Pebbles walked slowly'),
+          I('Hiding', 'thinks Mr Pebbles was hiding on purpose', 'does not think Mr Pebbles was hiding'),
+          I('Holiday', 'thinks Mr Pebbles went on holiday', 'does not think Mr Pebbles went on holiday'),
+          I('A twin', 'thinks this is a different tortoise', 'does not think it is a twin'),
+          I('Lettuce', 'thinks Mr Pebbles followed the lettuce', 'does not blame the lettuce') ] },
+        { id: 'pet', label: 'Own pet', items: [
+          I('Cat', 'has a cat', 'does not have a cat'),
+          I('Parrot', 'has a parrot', 'does not have a parrot'),
+          I('Goldfish', 'has a goldfish', 'does not have a goldfish'),
+          I('Rabbit', 'has a rabbit', 'does not have a rabbit'),
+          I('Hens', 'keeps hens', 'does not keep hens'),
+          I('No pet', 'has no pets at all', 'has a pet') ] },
+        { id: 'years', label: 'On the street', ord: { vals: [20, 21, 22, 23, 24, 25], fmt: v => `${v} years`, p: t => `has lived on the street for ${t}`, n: t => `has not lived on the street for ${t}`,
+          less: 'has lived on the street for less time than', more: 'has lived on the street for longer than',
+          stepLess: d => `has lived on the street exactly ${d === 1 ? 'one year' : d + ' years'} less than`, stepMore: d => `has lived on the street exactly ${d === 1 ? 'one year' : d + ' years'} longer than` } }
+      ]
+    },
+    {
+      id: 'lunchbox', title: 'The Lunchbox Swap', noun: 'colleague', nounPl: 'colleagues', primaryLabel: 'Colleague', emoji: '🥪',
+      names: ['Brenda', 'Gary', 'Oluwaseun', 'Martha', 'Kenji', 'Doreen', 'Elliot'],
+      intro: names => `The lunchboxes got mixed up in the office fridge, and one of them held nothing but mustard. ${names} each have a different lunchbox, each expected a different lunch, and each opened their box at a different time.`,
+      ask: q => `The mustard-only lunchbox belongs to the colleague who ${q}. Who is it?`,
+      cats: [
+        { id: 'box', label: 'Lunchbox', items: [
+          I('Dinosaur box', 'has a dinosaur lunchbox', 'does not have the dinosaur box'),
+          I('Tin box', 'has a dented tin lunchbox', 'does not have the tin box'),
+          I('Bento box', 'has a bento box', 'does not have the bento box'),
+          I('Paper bag', 'uses a paper bag', 'does not use a paper bag'),
+          I('Ice cream tub', 'uses an old ice cream tub', 'does not use the ice cream tub'),
+          I('Glitter box', 'has a glittery lunchbox', 'does not have the glittery box') ] },
+        { id: 'lunch', label: 'Expected', items: [
+          I('Cheese sandwich', 'expected a cheese sandwich', 'did not expect a cheese sandwich'),
+          I('Pasta salad', 'expected pasta salad', 'did not expect pasta salad'),
+          I('Leftover curry', 'expected leftover curry', 'did not expect curry'),
+          I('Sushi', 'expected sushi', 'did not expect sushi'),
+          I('Egg salad', 'expected egg salad', 'did not expect egg salad'),
+          I('Hot dog', 'expected a hot dog', 'did not expect a hot dog') ] },
+        { id: 'got', label: 'Found inside', items: [
+          I('Mustard', 'found only mustard', 'did not find only mustard'),
+          I('Ten grapes', 'found ten grapes', 'did not find grapes'),
+          I('A note', 'found a note saying sorry', 'did not find a note'),
+          I('Cold peas', 'found cold peas', 'did not find peas'),
+          I('A spoon', 'found just a spoon', 'did not find a spoon'),
+          I('Cake', 'found someone else\'s cake', 'did not find cake') ] },
+        timeC([10, 11, 12, 13, 14, 15], 'opened their lunch', 'did not open their lunch', 'Opened at')
+      ]
+    },
+    {
+      id: 'tents', title: 'The Tent Pitching Disaster', noun: 'camper', nounPl: 'campers', primaryLabel: 'Camper', emoji: '⛺',
+      names: ['Rowan', 'Bea', 'Callum', 'Ines', 'Dougie', 'Marisol', 'Fergus'],
+      intro: names => `The tents went up at the campsite, and all but one fell down within the hour. ${names} each have a different tent, each forgot something important, and each used a different number of pegs.`,
+      ask: q => `The only tent still standing belongs to the camper who ${q}. Who is it?`,
+      cats: [
+        { id: 'tent', label: 'Tent', items: [
+          I('Pop-up tent', 'has a pop-up tent', 'does not have the pop-up tent'),
+          I('Dome tent', 'has a dome tent', 'does not have the dome tent'),
+          I('Tipi', 'has a tipi', 'does not have the tipi'),
+          I('Ancient tent', "has grandad's ancient tent", "does not have grandad's tent"),
+          I('Tiny tent', 'has a one-person tent for three', 'does not have the tiny tent'),
+          I('Inflatable tent', 'has an inflatable tent', 'does not have the inflatable tent') ] },
+        { id: 'forgot', label: 'Forgot', items: [
+          I('Poles', 'forgot the poles', 'did not forget the poles'),
+          I('Mallet', 'forgot the mallet', 'did not forget the mallet'),
+          I('Instructions', 'forgot the instructions', 'did not forget the instructions'),
+          I('Sleeping bag', 'forgot a sleeping bag', 'did not forget a sleeping bag'),
+          I('Torch', 'forgot the torch', 'did not forget the torch'),
+          I('Patience', 'forgot to be patient', 'stayed patient') ] },
+        { id: 'blame', label: 'Blamed', items: [
+          I('The wind', 'blamed the wind', 'did not blame the wind'),
+          I('A cow', 'blamed a curious cow', 'did not blame the cow'),
+          I('The ground', 'blamed the ground for being too hard', 'did not blame the ground'),
+          I('A sneeze', 'blamed a sneeze', 'did not blame a sneeze'),
+          I('Their partner', 'blamed their partner', 'did not blame their partner'),
+          I('Nobody', 'blamed nobody at all', 'blamed someone') ] },
+        cnt('pegs', 'Pegs used', [2, 3, 4, 5, 6, 7], 'used', 'did not use', 'peg', 'pegs')
+      ]
+    },
+    {
+      id: 'goldfish', title: 'Who Fed the Goldfish Five Times?', noun: 'family member', nounPl: 'family members', primaryLabel: 'Family member', emoji: '🐠',
+      names: ['Mum', 'Dad', 'Granny', 'Uncle Bob', 'Lily', 'Max', 'Auntie Jo'],
+      intro: names => `Goldie the goldfish is now very round and very happy. ${names} each fed Goldie once today, each used a different food, and each told Goldie something different. One of them sneaked back four more times.`,
+      ask: q => `Goldie's secret extra feeder is the family member who ${q}. Who is it?`,
+      cats: [
+        { id: 'food', label: 'Food', items: [
+          I('Flakes', 'used fish flakes', 'did not use flakes'),
+          I('Pellets', 'used pellets', 'did not use pellets'),
+          I('Breadcrumbs', 'sprinkled breadcrumbs', 'did not use breadcrumbs'),
+          I('Pea', 'dropped in a single pea', 'did not drop in a pea'),
+          I('Bloodworms', 'used frozen bloodworms', 'did not use bloodworms'),
+          I('Birthday cake', 'shared some birthday cake', 'did not share cake') ] },
+        { id: 'said', label: 'Told Goldie', items: [
+          I('Good morning', 'said good morning', 'did not say good morning'),
+          I('A joke', 'told a joke', 'did not tell a joke'),
+          I('A secret', 'whispered a secret', 'did not whisper a secret'),
+          I('Sing', 'sang a song', 'did not sing'),
+          I('The news', 'read out the news', 'did not read the news'),
+          I('Sorry', 'said sorry for something', 'did not say sorry') ] },
+        { id: 'where', label: 'Stood', items: [
+          I('On a chair', 'stood on a chair', 'did not stand on a chair'),
+          I('Tiptoes', 'stood on tiptoes', 'did not stand on tiptoes'),
+          I('Kneeling', 'knelt by the tank', 'did not kneel'),
+          I('Behind the sofa', 'hid behind the sofa first', 'did not hide behind the sofa'),
+          I('In slippers', 'shuffled up in slippers', 'did not shuffle up in slippers'),
+          I('In the dark', 'crept in with the lights off', 'did not creep in the dark') ] },
+        timeC([7, 8, 9, 10, 11, 12], 'fed Goldie', 'did not feed Goldie', 'Fed at')
+      ]
+    },
+    {
+      id: 'synchroswim', title: 'The Synchronised Swimming Shambles', noun: 'swimmer', nounPl: 'swimmers', primaryLabel: 'Swimmer', emoji: '🏊',
+      names: ['Coral', 'Wendell', 'Marina', 'Finnegan', 'Ondine', 'Bubbles McKay', 'Tobias'],
+      intro: names => `The team had practised for months, and still nobody was in sync. ${names} each wore a different swim cap, each did a different move at the wrong moment, and each held their breath for a different time.`,
+      ask: q => `The coach blames the swimmer who ${q}. Who is it?`,
+      cats: [
+        { id: 'cap', label: 'Swim cap', items: [
+          I('Flowery cap', 'wore a flowery cap', 'did not wear the flowery cap'),
+          I('Gold cap', 'wore a gold cap', 'did not wear the gold cap'),
+          I('Shark fin cap', 'wore a cap with a shark fin', 'did not wear the shark fin cap'),
+          I('Polka dots', 'wore a polka dot cap', 'did not wear the polka dot cap'),
+          I('Rubber duck cap', 'wore a rubber duck cap', 'did not wear the duck cap'),
+          I('No cap', 'forgot their cap', 'did not forget their cap') ] },
+        { id: 'move', label: 'Wrong move', items: [
+          I('Leg lift', 'lifted the wrong leg', 'did not lift the wrong leg'),
+          I('Spin', 'spun the wrong way', 'did not spin the wrong way'),
+          I('Wave', 'waved at their mum', 'did not wave at their mum'),
+          I('Splash', 'splashed the judges', 'did not splash the judges'),
+          I('Float', 'floated off on their own', 'did not float off'),
+          I('Bow', 'bowed in the middle of the routine', 'did not bow too early') ] },
+        { id: 'music', label: 'Counted to', items: [
+          I('Wrong song', 'counted to the wrong song', 'did not count to the wrong song'),
+          I('Fingers', 'counted on their fingers', 'did not count on their fingers'),
+          I('Out loud', 'counted out loud', 'did not count out loud'),
+          I('In French', 'counted in French', 'did not count in French'),
+          I('Backwards', 'counted backwards', 'did not count backwards'),
+          I('Not at all', 'did not count at all', 'counted at least a bit') ] },
+        { id: 'secs', label: 'Held breath', ord: { vals: [10, 11, 12, 13, 14, 15], fmt: v => `${v} seconds`, p: t => `held their breath for ${t}`, n: t => `did not hold their breath for ${t}`,
+          less: 'held their breath for less time than', more: 'held their breath for longer than',
+          stepLess: d => `held their breath for exactly ${d === 1 ? 'one second' : d + ' seconds'} less than`, stepMore: d => `held their breath for exactly ${d === 1 ? 'one second' : d + ' seconds'} longer than` } }
+      ]
+    },
+    {
+      id: 'hallleak', title: 'The Village Hall Leak', noun: 'exhibitor', nounPl: 'exhibitors', primaryLabel: 'Exhibitor', emoji: '🌸',
+      names: ['Mrs Thistle', 'Colonel Brook', 'Edna', 'Rupert', 'Hyacinth', 'Mr Patel', 'Winifred'],
+      intro: names => `The village hall roof leaked right onto the flower show, and one prize flower was drenched. ${names} each entered a different flower, each set up at a different time, and each brought a different thing to the hall.`,
+      ask: q => `The leak dripped onto the table of the exhibitor who ${q}. Who is it?`,
+      cats: [
+        { id: 'flower', label: 'Entered', items: [
+          I('Roses', 'entered roses', 'did not enter roses'),
+          I('Dahlias', 'entered dahlias', 'did not enter dahlias'),
+          I('Sweet peas', 'entered sweet peas', 'did not enter sweet peas'),
+          I('Sunflower', 'entered one giant sunflower', 'did not enter the sunflower'),
+          I('Tulips', 'entered tulips', 'did not enter tulips'),
+          I('Cactus', 'entered a cactus, just to be different', 'did not enter the cactus') ] },
+        { id: 'brought', label: 'Brought', items: [
+          I('Flask of tea', 'brought a flask of tea', 'did not bring tea'),
+          I('Umbrella', 'brought an umbrella', 'did not bring an umbrella'),
+          I('Magnifying glass', 'brought a magnifying glass', 'did not bring a magnifying glass'),
+          I('Lucky gnome', 'brought a lucky gnome', 'did not bring the gnome'),
+          I('Scones', 'brought scones for the judges', 'did not bring scones'),
+          I('Bucket', 'brought an empty bucket', 'did not bring a bucket') ] },
+        { id: 'hope', label: 'Hoped for', items: [
+          I('Gold rosette', 'hoped for the gold rosette', 'did not hope for gold'),
+          I('Best in show', 'hoped for Best in Show', 'did not hope for Best in Show'),
+          I('A mention', 'hoped just to be mentioned', 'did not hope for a mention'),
+          I('Revenge', "hoped to beat last year's winner", 'did not want revenge'),
+          I('Photo', 'hoped to get in the newspaper', 'did not hope for the newspaper'),
+          I('Free cake', 'mostly hoped for free cake', 'did not come for the cake') ] },
+        timeC([8, 9, 10, 11, 12, 13], 'set up', 'did not set up', 'Set up at')
+      ]
+    },
+    {
+      id: 'skilunch', title: 'The Ski Lift Picnic', noun: 'skier', nounPl: 'skiers', primaryLabel: 'Skier', emoji: '🚡',
+      names: ['Heidi', 'Lars', 'Chantal', 'Bruno', 'Sigrid', 'Matteo', 'Olivia'],
+      intro: names => `A whole packed lunch fell from the chairlift and landed on the slope below. ${names} each wore a different jacket, each packed a different lunch, and each rode the lift at a different time.`,
+      ask: q => `The lunch belonged to the skier who ${q}. Who is it?`,
+      cats: [
+        { id: 'jacket', label: 'Jacket', items: [
+          I('Neon yellow', 'wore a neon yellow jacket', 'did not wear neon yellow'),
+          I('Red', 'wore a red jacket', 'did not wear red'),
+          I('Retro', 'wore a retro jacket from the 1980s', 'did not wear the retro jacket'),
+          I('White', 'wore an all-white jacket', 'did not wear white'),
+          I('Camouflage', 'wore a camouflage jacket', 'did not wear camouflage'),
+          I('Penguin suit', 'wore a penguin costume', 'did not wear the penguin costume') ] },
+        { id: 'lunch', label: 'Packed', items: [
+          I('Baguette', 'packed a baguette', 'did not pack a baguette'),
+          I('Soup flask', 'packed a flask of soup', 'did not pack soup'),
+          I('Cheese', 'packed a whole cheese', 'did not pack a whole cheese'),
+          I('Hard-boiled eggs', 'packed hard-boiled eggs', 'did not pack eggs'),
+          I('Apple strudel', 'packed apple strudel', 'did not pack strudel'),
+          I('Chocolate', 'packed only chocolate', 'did not pack only chocolate') ] },
+        { id: 'skill', label: 'Skill', items: [
+          I('Beginner', 'is a total beginner', 'is not a beginner'),
+          I('Show-off', 'skis backwards to show off', 'does not ski backwards'),
+          I('Snowplough', 'only does the snowplough', 'does not only snowplough'),
+          I('Instructor', 'is a ski instructor', 'is not an instructor'),
+          I('Snowboarder', 'is secretly a snowboarder', 'is not a snowboarder'),
+          I('Café expert', 'mostly skis to the café', 'does not mostly ski to the café') ] },
+        timeC([9, 10, 11, 12, 13, 14], 'rode the lift', 'did not ride the lift', 'On the lift')
+      ]
+    },
+    {
+      id: 'lanyard', title: 'The Lost Lanyard', noun: 'employee', nounPl: 'employees', primaryLabel: 'Employee', emoji: '🪪',
+      names: ['Trevor', 'Anika', 'Malcolm', 'Rosalind', 'Dev', 'Josephine', 'Clive'],
+      intro: names => `A security pass was found in the office biscuit tin, under the last custard cream. ${names} each work in a different team, each wear a different lanyard, and each work on a different floor.`,
+      ask: q => `The pass belongs to the employee who ${q}. Who is it?`,
+      cats: [
+        { id: 'team', label: 'Team', items: [
+          I('Accounts', 'works in accounts', 'does not work in accounts'),
+          I('IT', 'works in IT', 'does not work in IT'),
+          I('Marketing', 'works in marketing', 'does not work in marketing'),
+          I('Reception', 'works on reception', 'does not work on reception'),
+          I('HR', 'works in HR', 'does not work in HR'),
+          I('Post room', 'works in the post room', 'does not work in the post room') ] },
+        { id: 'lanyard', label: 'Lanyard', items: [
+          I('Plain blue', 'wears a plain blue lanyard', 'does not wear plain blue'),
+          I('Cat print', 'wears a cat-print lanyard', 'does not wear the cat print'),
+          I('Rainbow', 'wears a rainbow lanyard', 'does not wear the rainbow one'),
+          I('Glow in the dark', 'wears a glow-in-the-dark lanyard', 'does not wear the glowing one'),
+          I('Very long', 'wears a lanyard down to their knees', 'does not wear the very long one'),
+          I('Tartan', 'wears a tartan lanyard', 'does not wear tartan') ] },
+        { id: 'biscuit', label: 'Favourite biscuit', items: [
+          I('Custard cream', 'loves custard creams', 'does not love custard creams'),
+          I('Digestive', 'loves digestives', 'does not love digestives'),
+          I('Ginger nut', 'loves ginger nuts', 'does not love ginger nuts'),
+          I('Shortbread', 'loves shortbread', 'does not love shortbread'),
+          I('Jammy ring', 'loves jammy rings', 'does not love jammy rings'),
+          I('Rice cake', 'claims to love rice cakes', 'does not claim to love rice cakes') ] },
+        { id: 'floor', label: 'Floor', ord: { vals: [1, 2, 3, 4, 5, 6], fmt: v => `floor ${v}`, p: t => `works on ${t}`, n: t => `does not work on ${t}`,
+          less: 'works on a lower floor than', more: 'works on a higher floor than',
+          stepLess: d => `works exactly ${d === 1 ? 'one floor' : d + ' floors'} below`, stepMore: d => `works exactly ${d === 1 ? 'one floor' : d + ' floors'} above` } }
+      ]
+    },
+    {
+      id: 'leapyear', title: 'The Leap Year Proposal', noun: 'proposer', nounPl: 'proposers', primaryLabel: 'Proposer', emoji: '💍',
+      names: ['Imogen', 'Hamish', 'Leonie', 'Ezra', 'Clementine', 'Dominic', 'Saskia'],
+      intro: names => `On 29 February, lots of people in one small town proposed, and one proposal went spectacularly wrong. ${names} each proposed in a different place, each offered something instead of a ring, and each proposed at a different time.`,
+      ask: q => `The proposal that went wrong was made by the person who ${q}. Who is it?`,
+      cats: [
+        { id: 'place', label: 'Place', items: [
+          I('Ferris wheel', 'proposed on a Ferris wheel', 'did not propose on the Ferris wheel'),
+          I('Supermarket', 'proposed in the supermarket', 'did not propose in the supermarket'),
+          I('Bus stop', 'proposed at the bus stop', 'did not propose at the bus stop'),
+          I('Bowling alley', 'proposed at the bowling alley', 'did not propose at the bowling alley'),
+          I('Rowing boat', 'proposed in a rowing boat', 'did not propose in the boat'),
+          I('Dentist', "proposed in the dentist's waiting room", "did not propose at the dentist's") ] },
+        { id: 'ring', label: 'Instead of a ring', items: [
+          I('Onion ring', 'offered an onion ring', 'did not offer an onion ring'),
+          I('Ring doughnut', 'offered a ring doughnut', 'did not offer a doughnut'),
+          I('Key ring', 'offered a key ring', 'did not offer a key ring'),
+          I('Curtain ring', 'offered a curtain ring', 'did not offer a curtain ring'),
+          I('Hula hoop', 'offered a hula hoop', 'did not offer a hula hoop'),
+          I('Ring pull', 'offered a ring pull from a can', 'did not offer a ring pull') ] },
+        { id: 'oops', label: 'What happened', items: [
+          I('Dropped it', 'dropped it in a puddle', 'did not drop it in a puddle'),
+          I('Wrong name', 'said the wrong name', 'did not say the wrong name'),
+          I('Sneezed', 'sneezed mid-question', 'did not sneeze'),
+          I('Crowd cheered', 'got a round of applause', 'did not get applause'),
+          I('Seagull', 'was interrupted by a seagull', 'was not interrupted by a seagull'),
+          I('Got stuck', 'got stuck kneeling down', 'did not get stuck kneeling') ] },
+        timeC([12, 13, 14, 15, 16, 17], 'proposed', 'did not propose', 'Proposed at')
+      ]
+    }
+  );
+})(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>
 (function(){
