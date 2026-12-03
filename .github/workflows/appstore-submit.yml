@@ -1,0 +1,60 @@
+# Attaches an uploaded build to an App Store version and (only when ticked) sends it to App Review.
+# Texts and screenshots are NOT touched: edit them in App Store Connect.
+# Run it from GitHub: Actions → "App Store submit" → Run workflow.
+# Uses the same secrets as "iOS release to TestFlight": ASC_KEY_ID, ASC_ISSUER_ID, ASC_PRIVATE_KEY.
+name: App Store submit
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'App Store version (e.g. 1.2)'
+        required: true
+      build:
+        description: 'Build number to attach (the iOS release run number)'
+        required: true
+      submit:
+        description: 'Also send the version to App Review'
+        type: boolean
+        required: false
+        default: false
+jobs:
+  submit:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install fastlane
+        run: gem install fastlane --no-document
+      - name: Write API key
+        env:
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/keys"
+          python3 - <<'PY'
+          import json, os
+          d = {"key_id": os.environ["ASC_KEY_ID"], "issuer_id": os.environ["ASC_ISSUER_ID"],
+               "key": os.environ["ASC_PRIVATE_KEY"], "in_house": False}
+          json.dump(d, open(os.path.join(os.environ["RUNNER_TEMP"], "keys", "api.json"), "w"))
+          PY
+      - name: Attach build (and submit if ticked)
+        env:
+          VERSION: ${{ github.event.inputs.version }}
+          BUILD: ${{ github.event.inputs.build }}
+          SUBMIT: ${{ github.event.inputs.submit }}
+        run: |
+          EXTRA=()
+          if [ "$SUBMIT" = "true" ]; then
+            EXTRA+=(--submit_for_review true --automatic_release true
+              --submission_information '{"add_id_info_uses_idfa": false, "export_compliance_uses_encryption": false}')
+          else
+            EXTRA+=(--submit_for_review false)
+          fi
+          fastlane deliver --api_key_path "$RUNNER_TEMP/keys/api.json" \
+            --app_identifier ee.silgrowth.mischiefmotive --platform ios --app_version "$VERSION" \
+            --build_number "$BUILD" --skip_binary_upload true --skip_metadata true --skip_screenshots true \
+            --run_precheck_before_submit false --force true "${EXTRA[@]}"
+      - name: Remove API key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys"
