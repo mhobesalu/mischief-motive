@@ -44,6 +44,8 @@ jobs:
           BUILD: ${{ github.event.inputs.build }}
           SUBMIT: ${{ github.event.inputs.submit }}
         run: |
+          # deliver asks interactively to set up a Deliverfile if none exists; all settings come from the command line.
+          mkdir -p fastlane && echo '# Settings are passed on the command line by the workflow.' > fastlane/Deliverfile
           EXTRA=()
           if [ "$SUBMIT" = "true" ]; then
             EXTRA+=(--submit_for_review true --automatic_release true
