@@ -55,7 +55,8 @@ jobs:
           fi
           fastlane deliver --api_key_path "$RUNNER_TEMP/keys/api.json" \
             --app_identifier ee.silgrowth.mischiefmotive --platform ios --app_version "$VERSION" \
-            --build_number "$BUILD" --skip_binary_upload true --skip_metadata true --skip_screenshots true \
+            --build_number "$BUILD" --skip_binary_upload true --skip_metadata false --skip_screenshots false \
+            --metadata_path fastlane/metadata --screenshots_path fastlane/screenshots --overwrite_screenshots true \
             --run_precheck_before_submit false --force true "${EXTRA[@]}"
       - name: Remove API key
         if: always()
